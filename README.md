@@ -1,58 +1,77 @@
-# FocusFlow — MERN Study Dashboard
+# FocusFlow — Study Productivity Dashboard
 
-A single-workspace study productivity app built with React, Node.js, Express and MongoDB. It intentionally has **no authentication, login, signup, JWT or user accounts**. Anyone who can access the app uses the same workspace and data.
+A full-stack study productivity tracker built with the **MERN stack**. FocusFlow provides a centralized workspace to manage study tasks, organize subjects, track focus sessions, and monitor productivity through analytics.
 
-## Features
-- Overview with daily/weekly study totals and charts
-- Create and delete subjects
-- Create, complete and delete study tasks
-- Log study sessions with duration and notes
-- Weekly study activity chart
-- 25-minute Pomodoro and 50-minute deep-focus timer
-- Responsive dark dashboard UI
+## ✨ Features
 
-## Requirements
-- Node.js 18+
-- MongoDB Community Server or MongoDB Atlas
+- **Dashboard Analytics:** Track daily and weekly study hours.
+- **Subject Management:** Add, organize, and delete subjects.
+- **Task Manager:** Create, complete, and delete study tasks.
+- **Focus Timer:** 25-minute Pomodoro and 50-minute Deep Work modes.
+- **Session Tracking:** Save study durations with custom notes.
+- **Dark UI:** Responsive, distraction-free interface.
 
-## Run locally
+## 🛠️ Tech Stack
 
-### 1. Backend
+- **Frontend:** React, Vite, CSS
+- **Backend:** Node.js, Express.js
+- **Database:** MongoDB, Mongoose
+- **API:** RESTful APIs
+
+## 📁 Project Structure
+
+```text
+FocusFlow/
+├── client/       # React frontend
+├── server/       # Express backend
+└── README.md
+```
+
+## 🚀 Installation
+
+**1. Clone the repository**
+```bash
+git clone <YOUR_REPOSITORY_URL>
+cd FocusFlow
+```
+
+**2. Start the backend**
 ```bash
 cd server
 npm install
 cp .env.example .env
-```
-Set `MONGODB_URI` in `.env` if you use MongoDB Atlas or a different local database.
-
-```bash
 npm run dev
 ```
-API: `http://localhost:5000`
 
-### 2. Frontend
-In another terminal:
+Configure your MongoDB URI in `server/.env`.
+
+**3. Start the frontend**
+
+In a new terminal:
 ```bash
 cd client
 npm install
 npm run dev
 ```
+
 Open `http://localhost:5173`.
 
-If the API is hosted elsewhere, create `client/.env`:
-```env
-VITE_API_URL=https://your-api-domain.com/api
-```
+## 🔌 API Endpoints
 
-## API routes
-| Method | Endpoint | Purpose |
+| Method | Endpoint | Description |
 |---|---|---|
-| GET/POST | `/api/subjects` | List/create subjects |
-| DELETE | `/api/subjects/:id` | Delete a subject |
-| GET/POST | `/api/tasks` | List/create tasks |
-| PATCH/DELETE | `/api/tasks/:id` | Update/delete tasks |
-| GET/POST | `/api/sessions` | List/log study sessions |
-| GET | `/api/dashboard` | Dashboard summary |
-| GET | `/api/health` | API health check |
+| GET | `/api/dashboard` | Dashboard analytics |
+| GET, POST | `/api/subjects` | Fetch and create subjects |
+| DELETE | `/api/subjects/:id` | Delete subject |
+| GET, POST | `/api/tasks` | Fetch and create tasks |
+| PATCH, DELETE | `/api/tasks/:id` | Update and delete tasks |
+| GET, POST | `/api/sessions` | Fetch and save sessions |
+| GET | `/api/health` | Server health check |
 
-**Note:** This is a shared, unauthenticated workspace. Do not expose it publicly with sensitive data; anyone who can reach the API can read or modify its records.
+## 🔒 Note
+
+FocusFlow currently uses a shared, unauthenticated workspace. All visitors access the same data. Authentication is required before using it with private information in a public deployment.
+
+---
+
+**FocusFlow — Plan Better. Focus Deeper. Learn Consistently.**
